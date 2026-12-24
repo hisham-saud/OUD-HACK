@@ -1,0 +1,33 @@
+# Musical reasoning for a new edition
+
+## Evidence and scope
+
+Separate four layers. Record visible symbols and wording first. Learn the author's local conventions from definitions and worked examples. Explain contextual readings by reference to neighboring music. Keep optional performance settings reversible. A method can introduce a deliberately constrained technique before teaching alternatives. Look for where a rule starts, changes or stops. A correction to one printed edition never automatically changes another.
+
+For a beginner, make a well-supported choice and proceed. Keep a private ledger per edition. Each record should include a stable key, source hash, PDF and printed page, exercise, bar and attack or beat, observed mark, possible readings, recommendation, reasoning, alternatives, scope, exceptions, confidence, affected map IDs and tests. Label direct evidence, method rule, inference, performance default and personal override separately. When expert feedback arrives, preserve the original observation, record the correction and recheck every affected variant. If the notes themselves cannot be established, leave the passage unmapped and attach a precise review flag.
+
+## Right and left hands
+
+Start by following a comfortable pendulum motion with the risha. Locate the pulse, subdivisions, accents, string changes and next attack before suggesting directions. A rest can leave time for a silent recovery stroke. An offbeat entry may favor a downstroke after a breath, or an upstroke to preserve alternation. An eighth note by itself says nothing about direction. Compare neighboring cells, written pick symbols and teaching goals. A large arrow aligned with the beat may depict a metronome. Check the legend, especially where it points at a rest. Keep beat markers independent of musical attacks.
+
+Prefer explicit strokes. When a Simile follows a fully marked cell, copy the demonstrated relationship through equivalent cells in its scope. Match rests, ties, grouping and placement as well as durations. Stop at a new instruction, technique or materially different pattern. Repeated downs can emphasize a pulse, and a reset can avoid an awkward pair of ups. In a self-marking exercise leave intentional blanks available for the student. Document suggestions when print is silent.
+
+For fingering, first establish course tuning, octave, current position and the author's finger numbers. Compare photos, captions, diagrams and the pitches reached before and after a shift. A shared pitch on two courses permits different solutions. Do not equate a finger number with a fixed interval. A microtone may require a small adjustment relative to a familiar stopped note. Mark an open string only at its actual register. Carry a fixation line only as far as indicated, retaining fingers near the course where efficient.
+
+## Modal and rhythmic reading
+
+Identify tonic and cadences, important resting degrees, characteristic lower and upper ajnas, range, ascent, descent and temporary centers. Use the signature as a starting hypothesis. Track accidentals by written letter, register, bar, repeat, cancellation and tie. Compare repeated motives and the author's scale examples. A brief turn may keep an inflection that changes on a sustained descent. Avoid deriving a universal accidental rule from a single phrase. Preserve the source spelling separately from the sounding pitch. The practice engine models half accidentals at ±50 cents. Actual intonation may vary with school, register and phrasing.
+
+Count each bar on a subdivision grid. Distinguish pickup, complementary ending, an unmetered introduction and a full-measure rest. A general rest filling a bar consumes its actual meter, even where the symbol resembles a whole note. Keep rests as events. Never fill a suspected gap with an inferred rest. Verify tuplets and augmentation dots against the following downbeat. A tremolo slash may ask for measured re-attacks. Establish its unit from the source before dividing the held value.
+
+Identify an iqa’ by the named cycle, count, accent pattern and placement of spaces. Compare the given Dom (low, resonant stroke) and Tak (bright rim stroke) with explanatory percussion examples. Preserve quiet subdivisions. Use the printed realization over an inferred embellishment. A time signature alone cannot identify the cycle. Offer a pattern when assigned or well supported and describe why. A rhythm drill may teach the strokes directly. Avoid doubling that part under accompaniment. If the cycle spans several bars and cannot be represented as a one-bar pattern, use click alone and flag the limitation.
+
+## Form and expression
+
+Trace a bar-by-bar performance itinerary before entering repeats. Account for pickups, endings, returns, jumps and the final stopping point. Test each visit, including the final exit. If numbered signs explicitly exchange a rest on one visit for a low attack on another, schedule a single alternative event of equal duration. Preserve other possible readings as optional variants where marked. Do not collapse true simultaneous voices into a guessed line.
+
+A same-pitch tie extends a sound across its printed targets. A phrase slur can connect different pitches without prescribing one stroke. Consider light separate attacks, connected gating or an explicit left-hand ornament according to context. Distinguish a staccato dot from a duration dot. Separate text underlay, instrumental replies and breath points. Keep short articulation inside the written time. Shape accents, crescendos and releases in relation to the phrase. When a written ritardando lacks an amount, the practice default eases to 80% of the selected tempo over its span. With an unquantified fermata, hold that event for 150% of its duration at the current local tempo. Follow a more specific instruction first. Recheck the tempo on returns.
+
+## Derived exercises
+
+Read the instruction, demonstration and later solution together. Record a pattern as scale degrees, rhythm, attack grouping, stroke placement, starting position, direction, range and stopping rule. Move it through the requested degrees of each assigned scale or maqam. Re-evaluate the jins, accidental, octave, course, shift and terminal cadence on every step. Avoid mechanical semitone transposition across a changing modal degree. Keep generated music clearly labeled and preserve the printed model. Compare the first, boundary, turning and final cells against the instruction, then check the entire sequence. A short guidance sentence should name what the student listens for or practices and how to slow down or isolate it.

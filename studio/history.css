@@ -1,0 +1,88 @@
+/* Keep the title bar drag region between groups. The clock is available even
+   on prose pages, with the practice panel collapsed, or during playback. */
+header .brandName{font:inherit}
+header .brand img{display:block}
+header #history{
+  color:inherit;display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  font-weight:500;line-height:1.3;font-size:12px;gap:0;border-radius:12px;
+  padding:4px 3px;min-height:43px;flex:none;font-variant-numeric:tabular-nums;
+}
+header #history .icon{margin-left:10px;color:#2778a9;width:21px;height:21px}
+:root[data-dark=yes] header #history .icon{color:#93d8ff}
+header #history span{padding:0 clamp(10px,1vw,18px)}
+header #history span+span{border-left:1px solid var(--edge)}
+header #history span b{display:block;color:inherit;font-size:14px;font-weight:650}
+header #history #today{min-width:39px}
+header #history #totalPractice{min-width:63px}
+header #history #streak{min-width:45px}
+header #history:hover{background:color-mix(in srgb,#70BCE8 14%,transparent)}
+@media(max-width:1460px){
+  header{padding-left:13px;gap:5px}
+  header #original span{display:none}
+  header #original{padding:5px;border:0;margin:0}
+  header #bookName{max-width:90px}
+  header #history span{padding:0 10px}
+}
+@media(max-width:1270px){
+  header .brand{font-size:17px;gap:7px}
+  header .brand img{width:30px}
+  header #history .icon{display:none}
+  header #history span{padding:0 8px}
+  header .sep{margin:0 4px}
+  header #bookName{max-width:72px}
+  header .righttools button,header nav button,header #library{padding:4px}
+}
+@media(max-width:1120px){
+  header .brandName{display:none}
+  header #history{font-size:11px}
+  header #history span b{font-size:13px}
+  header #history span{padding:0 6px}
+  header .brand img{display:block}
+}
+
+#practicePanel #historyContent{
+  padding:0 2px 4px;
+  .historySummary{margin:18px 0;line-height:1.5}
+  #streakSummary{white-space:pre-line;font-size:13px;color:var(--soft)}
+  #streakSummary::first-line{font-size:15px;font-weight:650;color:var(--ink)}
+  #finish:disabled{opacity:.86}
+  .calendar{padding:8px 11px 13px;border-radius:20px;background:var(--plate);border:1px solid var(--rim);box-shadow:var(--rise)}
+  .calendar .line{margin:1px 0 10px;font-size:16px}
+  .week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .week{margin-bottom:7px;text-align:center;font-size:12px;color:var(--soft)}
+  .calendar button{position:relative;padding:0;height:34px;font-size:13px;border-radius:11px;font-weight:550}
+  .calendar .line button{width:34px}
+  .calendar button:hover,#jumpToday:hover{background:var(--pale)}
+  button.timed::after{content:'';position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+  button.done{background:var(--action);color:var(--deep);font-weight:700}
+  button.done.timed::after{background:var(--deep)}
+  button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--blue);font-weight:700}
+  .dateSummary{gap:4px;margin:21px 0 7px;font-weight:650}
+  #historyDate{padding:6px 3px;border:1px solid var(--edge);border-radius:8px;max-width:51%}
+  #jumpToday{color:var(--blue);font-size:13px}
+  #dayTotal{margin-left:auto}
+  .historyRow{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:7px;padding:12px 6px;width:100%;
+    white-space:normal;line-height:1.35;color:var(--ink);font-size:14px;font-weight:500}
+  .historyRow+.historyRow{border-top:1px solid var(--edge)}
+  .historyRow b{display:block;overflow-wrap:anywhere;font-weight:650}
+  .historyRow span{display:block;font-size:12.5px;color:var(--soft);margin-top:3px}
+  .historyRow strong{color:var(--blue);font-weight:650}
+  button.historyRow:hover{background:var(--pale)}
+}
+#bookList [role=group] + [role=group]{margin-top:9px;padding-top:9px;border-top:1px solid var(--edge)}
+#bookList small{display:block;margin:0 8px 5px;font:650 11px/1.5 'Segoe UI',sans-serif;letter-spacing:1.2px}
+#bookList button{padding:8px 10px}
+header #library.song #bookName{text-transform:none;letter-spacing:0;font-size:12px;max-width:150px}
+@media(max-width:1280px){header #library.song #bookName{max-width:94px}}
+@media(max-width:1010px){header #library.song #bookName{max-width:69px}}
+#historyContent .historyFooter{border-top:1px solid var(--edge);margin:18px 0 0;padding-top:12px;text-align:center}
+#practicePanel #historyContent #resetHistory{color:var(--soft);background:transparent;font-size:13px;font-weight:500;box-shadow:none;padding:8px 13px}
+#practicePanel #historyContent #resetHistory:hover{color:var(--ink);background:var(--pale)}
+#practicePanel #resetDialog{width:min(400px,90vw);margin:auto;border-radius:20px;padding:24px;color:var(--ink);background:var(--plate);border:1px solid var(--rim);box-shadow:0 16px 42px #111d353b}
+#resetDialog::backdrop{background:#17263a69}
+#resetDialog h2{font-size:19px;line-height:1.25;margin:0}
+#practicePanel #resetDialog p{font-size:15px;line-height:1.55;margin:14px 0 22px;color:var(--ink)}
+#resetDialog .resetActions{display:flex;gap:12px;justify-content:flex-end}
+#practicePanel #resetDialog button{padding:9px 21px;box-shadow:var(--rise);background:var(--face);color:var(--ink)}
+#practicePanel #resetDialog button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#practicePanel #resetDialog #confirmReset{background:#a3393f;color:white}

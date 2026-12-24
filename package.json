@@ -1,0 +1,32 @@
+{
+  "name": "oud-hack",
+  "productName": "Oud-Hack",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.cjs",
+  "type": "module",
+  "scripts": {
+    "setup": "node node_modules/electron/install.js",
+    "bundle": "node tools/build.mjs",
+    "build": "node node_modules/electron/install.js && node tools/build.mjs package",
+    "start": "node node_modules/electron/install.js && node tools/build.mjs && electron app",
+    "inspect": "node tools/inspect.mjs",
+    "register": "node tools/register.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node tests/desktop.mjs",
+    "test:recovery": "python tests/recovery.py"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "electron": "45.8.1",
+    "esbuild": "0.28.2",
+    "lucide": "1.94.0",
+    "midi-file": "1.2.4",
+    "pdfjs-dist": "6.5.438",
+    "pe-library": "2.0.3",
+    "resedit": "3.1.1"
+  },
+  "engines": {
+    "node": ">=24.14.0"
+  }
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; font-src 'self' blob: data:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'">
+<title>Oud-Hack</title><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="update.css">
+<link rel="stylesheet" href="practice.css">
+<link rel="stylesheet" href="history.css"><link rel="stylesheet" href="method.css"></head>
+<body class="opening">
+<header>
+ <div class="brand"><img src="brand.svg" alt=""><strong class="brandName">Oud-Hack</strong><button id="library" title="Library" aria-expanded="false"><span id="bookName">Library</span><i data-i="ChevronDown"></i></button></div>
+ <nav>
+  <button id="prev" title="Previous page · Page Up"><i data-i="ChevronLeft"></i></button>
+  <input aria-label="PDF page" id="page" type="number" min="1" value="1"><span class="muted">/ &nbsp;<span id="total">–</span></span>
+  <button id="next" title="Next page · Page Down"><i data-i="ChevronRight"></i></button>
+  <b class="sep"></b>
+  <button id="minus" title="Zoom out"><i data-i="Minus"></i></button>
+  <label class="zoom"><span id="zoomvalue">Fit page</span><i data-i="ChevronDown"></i>
+    <select id="zoom" aria-label="Zoom"><option value="page">Fit page</option><option value="width">Fit width</option><option value="75">75%</option><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option><option value="250">250%</option><option value="300">300%</option></select></label>
+  <button id="plus" title="Zoom in"><i data-i="Plus"></i></button>
+ </nav>
+ <button id="history" aria-controls="historyContent" title="Practice history">
+   <i data-i="Timer"></i>
+   <span>Today<b id="today">00:00</b></span>
+   <span>Total Practice<b id="totalPractice">00:00</b></span>
+   <span>Streak<b id="streak">0 days</b></span>
+ </button>
+ <div class="righttools">
+  <button id="colors" title="Reading colors" aria-expanded="false"><i data-i="Ellipsis"></i></button>
+  <button id="original" title="Hide all overlays · O"><i data-i="BookOpen"></i><span>Original page</span></button>
+  <button id="help" title="Keyboard shortcuts and help"><i data-i="Keyboard"></i></button>
+  <button id="collapse" title="Toggle practice panel"><i data-i="PanelRightClose"></i></button>
+ </div>
+</header>
+<div class="popup" id="libraryMenu" hidden><div id="bookList"><div role="group" aria-labelledby="booksLabel"><small id="booksLabel">BOOKS</small><div id="volumeList"></div></div><div role="group" aria-labelledby="songsLabel"><small id="songsLabel">SONGS</small><div id="songList"></div></div></div><button id="addBook"><i data-i="Plus"></i>Add or relink PDF</button></div>
+<div class="popup" id="colorMenu" hidden><div class="line"><b>Reading colors</b><button id="resetColors" title="Reset to Original"><i data-i="RotateCcw"></i>Reset</button></div>
+ <button data-theme="original"><span style="background:#fff;color:#111">Aa</span>Original</button>
+ <button data-theme="gray"><span style="background:#e4e6e8;color:#21262b">Aa</span>Soft Gray</button>
+ <button data-theme="charcoal"><span style="background:#262c31;color:#ebe9dd">Aa</span>Charcoal</button>
+ <button data-theme="black"><span style="background:black;color:#eee">Aa</span>Black</button>
+ <button data-theme="custom"><span id="swatch">Aa</span>Custom</button>
+ <div class="line" id="customColors" hidden><label>Paper<input type="color" id="paperColor"></label><label>Ink<input type="color" id="inkColor"></label></div>
+ <p id="contrast" hidden>Paper and ink have low contrast.</p>
+</div>
+<main>
+ <section id="reader" aria-label="Library"><div id="mat"><div id="paper"><canvas id="pdf"></canvas><svg id="surface" xmlns="http://www.w3.org/2000/svg"><g id="selection"></g><g id="debug"></g><g id="hover"></g><g id="cursor"></g></svg></div></div></section>
+ <aside id="practicePanel" aria-label="Practice panel" data-appearance="light">
+  <div id="controls">
+   <div class="line head">
+    <svg class="haze" viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M72 64C172 62 187 24 238 34S330 -10 401 2V65Z"/>
+      <path d="M126 65C196 48 218 61 262 39S347 -9 416 21V65Z"/>
+      <path d="M203 65C276 53 294 13 396 11V65Z"/>
+    </svg>
+    <div class="row panelTitle">
+     <svg class="oud" viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="rotate(42 26 26)">
+       <path d="M23.6 16.6L24 -1L28 -2L28.4 16.6C30 22 41.2 29 41.2 40C41.2 49.1 34.2 54.8 26 54.8S10.8 49.1 10.8 40C10.8 29 22 22 23.6 16.6Z" stroke-width="1.9"/>
+       <path d="M16 48C7 34 24 27 24 16L24 43M26 16V43M28 16V43M19.7 43H32.3" stroke-width="1.15"/>
+       <path d="M24 15V-2L29-6L31-3L28 0V15Z" fill="currentColor"/>
+       <path d="M21 0H24M28 2H31M21 4H24M28 6H31M21 8H24M28 10H31" stroke-width="2.4"/>
+       <circle cx="26" cy="31.8" r="4.6" stroke-width="1.6"/><circle cx="19.3" cy="37.5" r="1.6"/><circle cx="32.7" cy="37.5" r="1.6"/>
+      </g>
+     </svg>
+     <h1>Practice</h1>
+    </div>
+    <div class="row panelTools">
+     <button id="notes" title="Phase notes"><i data-i="NotebookPen"></i></button>
+     <button id="export" title="Export MIDI"><i data-i="Download"></i></button>
+     <div id="appearance">
+      <button id="themeButton" title="Panel theme" aria-expanded="false" aria-controls="panelThemes"></button>
+      <div id="panelThemes" role="group" aria-label="Practice panel theme" hidden>
+       <button data-appearance-mode="light"><i data-i="Sun"></i>Light</button>
+       <button data-appearance-mode="dark"><i data-i="Moon"></i>Dark</button>
+       <button data-appearance-mode="system"><i data-i="Monitor"></i>System</button>
+      </div>
+     </div>
+     <button id="settings" title="Audio and practice settings"><i data-i="Settings"></i></button>
+    </div>
+   </div>
+   <div id="piece" hidden></div>
+   <div id="exercisePicker" hidden>
+    <button id="exerciseTitle" aria-expanded="false" aria-controls="lessons"><span></span><i data-i="ChevronDown"></i></button>
+    <div id="lessons" role="group" aria-label="Exercises on this page" hidden></div>
+   </div>
+   <div id="sections" class="seg" hidden></div>
+   <section id="context" hidden>
+    <select id="variants" aria-label="Practice variant" hidden></select>
+    <div id="tip" dir="auto"></div>
+    <details id="method"><summary></summary><div></div></details>
+    <div id="related"></div>
+   </section>
+   <div id="unmapped" hidden><i data-i="BookOpen"></i><div>Reading only<p>This page has no mapped playback.</p><div id="destinations"></div></div></div>
+   <div id="practice">
+    <div id="phases" class="line"></div>
+    <div id="embedded" hidden><div><img id="scoreImage" alt=""><i id="scoreMark" hidden></i></div></div>
+    <div id="pitchKeys" hidden></div>
+    <div id="risha" data-state="idle">
+     <svg class="flourish" viewBox="0 0 360 140" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M5 62C48 64 39 14 116 25C42 19 54 64 5 62Z"/>
+      <path d="M8 71C46 71 48 29 99 33C54 35 47 74 8 71Z"/>
+      <path d="M241 121C287 129 298 79 357 93C302 85 293 130 241 121Z"/>
+      <path d="M253 130C301 134 304 92 353 99C309 97 303 137 253 130Z"/>
+     </svg>
+     <div id="noteInfo"><i data-i="Music2"></i><div id="position"></div></div>
+     <div id="cue" aria-label="Risha">
+      <div id="ring"></div><span id="arrow"></span><span id="standing"></span>
+      <strong id="direction">Ready</strong>
+     </div>
+     <div class="beatRow"><span id="meter"></span><div id="dots" role="img"></div><span id="finger"></span></div>
+     <button id="eye" title="Show or hide strokes"></button>
+    </div>
+    <div class="line range">
+     <button id="review" title="Review and edit strokes"><i data-i="ListMusic"></i><span id="selectionName">Full exercise</span></button>
+     <div class="row"><button id="shrink" title="Shrink by one measure · Shift + Left"><i data-i="Minus"></i></button><button id="extend" title="Extend by one measure · Shift + Right"><i data-i="Plus"></i></button><button id="clear" title="Clear selection"><i data-i="X"></i></button></div>
+    </div>
+    <div class="transport">
+     <button id="restart" title="Restart with count-in"><i data-i="RotateCcw"></i></button>
+     <button id="play" class="primary" title="Play or stop · Enter"><i data-i="Play"></i>Play</button>
+     <button id="pause" title="Pause or resume · Space"><i data-i="Pause"></i></button>
+     <button id="loop" title="Loop phrase · L"><i data-i="Repeat2"></i></button>
+    </div>
+    <section class="tempo">
+     <div class="line tempoReadout">
+      <button id="less" title="1 BPM slower"><i data-i="Minus"></i></button>
+      <label for="bpm"><input id="bpm" aria-label="Tempo in beats per minute" type="number" min="20" max="240">BPM</label>
+      <button id="more" title="1 BPM faster"><i data-i="Plus"></i></button>
+     </div>
+     <div class="line slide"><button id="slower" title="5 BPM slower">−5</button><input type="range" id="speed" min="20" max="240" aria-label="Tempo"><button id="faster" title="5 BPM faster">+5</button></div>
+    </section>
+    <div id="mutes" aria-label="Mixer"></div>
+    <div class="rhythmControls">
+     <div class="seg" id="modes"><button data-mode="click">Click</button><button data-mode="iqa">Iqa’</button><button data-mode="both">Both</button></div>
+     <div class="line count"><label for="custom"><i data-i="Timer"></i>Count-in</label><div class="seg" id="counts"><button data-count="0">Off</button><button data-count="2">2</button><button data-count="4">4</button><input id="custom" type="number" title="Custom count-in beats, 0-16" min="0" max="16" placeholder="…"></div></div>
+    </div>
+    <section id="barTools">
+     <div class="line"><small>Measures</small><button id="carry" title="Copy the current range to the next phase"><span>Carry phrase</span><i data-i="ArrowRight"></i></button></div>
+     <div id="bars" title="Drag to select measures"></div>
+    </section>
+    <button id="pending" hidden></button>
+   </div>
+  </div>
+  <section id="drawer" hidden>
+   <div class="line head"><h1 id="drawerTitle"></h1><button id="close" title="Close"><i data-i="X"></i></button></div>
+   <div id="content"></div>
+   <div id="historyContent" hidden>
+    <div class="line historySummary"><div id="streakSummary"></div><button id="finish" title="Finish today's practice"></button></div>
+    <div class="calendar">
+     <div class="line">
+      <button id="earlierMonth" title="Previous month"><i data-i="ChevronLeft"></i></button>
+      <b id="month"></b>
+      <button id="laterMonth" title="Next month"><i data-i="ChevronRight"></i></button>
+     </div>
+     <div class="week" aria-hidden="true"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+     <div id="calendarDays" class="days" role="group" aria-labelledby="month"></div>
+    </div>
+    <div class="line dateSummary">
+     <input type="date" id="historyDate" aria-label="Practice date">
+     <button id="jumpToday">Today</button>
+     <b id="dayTotal"></b>
+    </div>
+    <div id="historyRows"></div>
+    <p id="undated" hidden></p>
+    <p>Dots mark practice time. Blue days count toward your streak when you choose Finish today. Time saves automatically.</p>
+     <div class="historyFooter"><button id="resetHistory" aria-haspopup="dialog">Reset Practice History</button></div>
+     <dialog id="resetDialog" aria-labelledby="resetHeading" aria-describedby="resetQuestion">
+      <h2 id="resetHeading">Reset Practice History</h2>
+      <p id="resetQuestion">Are you sure you want to reset all your practice history and progress? This will clear your recorded practice time, streaks, and completion records.</p>
+      <div class="resetActions"><button id="cancelReset" autofocus>Cancel</button><button id="confirmReset">Reset</button></div>
+     </dialog>
+   </div>
+  </section>
+ </aside>
+</main>
+<div id="notice" role="status" hidden></div>
+<div id="loading"><div><img src="brand.svg"><h1>Oud-Hack</h1><div id="welcome" hidden><span>BOOKS</span><span>SONGS</span></div><p id="message">Opening library…</p><button id="locate" class="primary" hidden>Add or relink PDF</button></div></div>
+<script type="module" src="ui.js"></script>
+</body></html>

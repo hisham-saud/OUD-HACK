@@ -1,0 +1,492 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Oud-Hack collection",
+  "type": "object",
+  "required": [
+    "entry",
+    "maps"
+  ],
+  "properties": {
+    "entry": {
+      "$ref": "#/$defs/entry"
+    },
+    "maps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/map"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "book",
+            "composition"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "volume": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "originalTitle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "defaultTranspose": {
+          "enum": [
+            -12,
+            0
+          ]
+        },
+        "pdfPageIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "photos": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          }
+        }
+      }
+    },
+    "system": {
+      "type": "object",
+      "required": [
+        "top",
+        "bottom",
+        "baseline"
+      ],
+      "properties": {
+        "top": {
+          "type": "number"
+        },
+        "bottom": {
+          "type": "number"
+        },
+        "baseline": {
+          "type": "number"
+        },
+        "pageIndex": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "note": {
+      "type": "object",
+      "required": [
+        "pitch",
+        "x",
+        "y",
+        "duration"
+      ],
+      "properties": {
+        "pitch": {
+          "type": "string",
+          "pattern": "^([A-G][b#+~]?[0-9]|R|X|Dom|Tak)$"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stroke": {
+          "enum": [
+            "D",
+            "U",
+            null
+          ]
+        },
+        "course": {
+          "type": "string",
+          "minLength": 1
+        },
+        "finger": {
+          "type": "string"
+        },
+        "slur": {
+          "type": "boolean"
+        },
+        "tie": {
+          "type": "boolean"
+        },
+        "articulation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reiterate": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "measure": {
+      "type": "object",
+      "required": [
+        "left",
+        "right",
+        "system"
+      ],
+      "properties": {
+        "system": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "left": {
+          "type": "number"
+        },
+        "right": {
+          "type": "number"
+        },
+        "beatOffset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/note"
+          },
+          "minItems": 1
+        },
+        "repeatOf": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "notes"
+          ]
+        },
+        {
+          "required": [
+            "repeatOf"
+          ]
+        }
+      ]
+    },
+    "map": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "pageIndex",
+        "mode"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "enum": [
+            "melody",
+            "listen",
+            "guide",
+            "practice"
+          ]
+        },
+        "pageIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "headers": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "schema": {
+          "const": 2
+        },
+        "ppq": {
+          "const": 480
+        },
+        "meter": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32
+            },
+            {
+              "enum": [
+                2,
+                4,
+                8,
+                16
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 2
+        },
+        "tempo": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 240
+        },
+        "cue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "systems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/system"
+          }
+        },
+        "measures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measure"
+          }
+        },
+        "partial": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "playOrder": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "firstPassRest": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "alwaysRest": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "freeBars": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "unmetered": {
+          "type": "boolean"
+        },
+        "derived": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseTitle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variant": {
+          "type": "string",
+          "minLength": 1
+        },
+        "suggestedStrokes": {
+          "type": "boolean"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "first",
+              "last",
+              "title"
+            ],
+            "properties": {
+              "first": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "last": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "expressionMarks": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "rit": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fermata": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "holds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "tempi": {
+              "type": "object"
+            }
+          }
+        },
+        "performance": {
+          "type": "object"
+        },
+        "pattern": {
+          "type": "object",
+          "required": [
+            "name",
+            "beats"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "beats": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "enum": [
+                      "dom",
+                      "tak"
+                    ]
+                  }
+                ],
+                "items": false,
+                "minItems": 2
+              },
+              "minItems": 1
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "guide"
+          }
+        }
+      },
+      "then": {
+        "anyOf": [
+          {
+            "required": [
+              "detail"
+            ]
+          },
+          {
+            "required": [
+              "cue"
+            ]
+          },
+          {
+            "required": [
+              "issues"
+            ]
+          }
+        ]
+      },
+      "else": {
+        "required": [
+          "meter",
+          "tempo",
+          "systems",
+          "measures"
+        ]
+      }
+    }
+  }
+}
