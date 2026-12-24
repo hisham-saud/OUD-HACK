@@ -14,7 +14,7 @@
 
 <p align="center"><a href="#english">English</a> &nbsp; · &nbsp; <a href="docs/setup.md">دليل التثبيت</a> &nbsp; · &nbsp; <a href="AGENTS.md">Codex</a> &nbsp; · &nbsp; <a href="CLAUDE.md">Claude Code</a></p>
 
-<a href="docs/screenshots/practice.png"><img src="docs/screenshots/practice.png" alt="واجهة عود هاك أثناء عزف مازورتين محددتين بسرعة ٧٦ نبضة في الدقيقة، مع مؤشّر النوتة واتجاه الريشة ورقم الإصبع والوتر" width="100%"></a>
+<a href="docs/screenshots/practice.png"><img src="docs/screenshots/practice.png" alt="مقدمة «ليلة خميس» في عود هاك، مع تحديد المازورتين ٢ و٣ ولوحة التدريب التي تعرض اتجاه الريشة والسرعة عند ٧٦ نبضة في الدقيقة" width="100%"></a>
 
 <div dir="rtl">
 
@@ -52,7 +52,7 @@
 </tr>
 <tr>
 <td align="center" valign="top"><a href="docs/screenshots/read.png"><img src="docs/screenshots/read.png" alt="القراءة بسرعة ٦٤ نبضة واتجاه الريشة لأسفل" width="100%"></a></td>
-<td align="center" valign="top"><a href="docs/screenshots/play.png"><img src="docs/screenshots/play.png" alt="تكرار المازورتين الأولى والثانية مع الإيقاع والمترونوم" width="100%"></a></td>
+<td align="center" valign="top"><a href="docs/screenshots/play.png"><img src="docs/screenshots/play.png" alt="تكرار المازورتين ٢ و٣ مع الإيقاع والمترونوم" width="100%"></a></td>
 <td align="center" valign="top"><a href="docs/screenshots/play-sing.png"><img src="docs/screenshots/play-sing.png" alt="العزف والغناء مع إشارة الريشة لأعلى ورقم الإصبع والوتر" width="100%"></a></td>
 </tr>
 </table>
@@ -97,7 +97,7 @@
 </tr>
 </table>
 
-الصور من التطبيق أثناء تشغيله بملف تجريبي معزول. تعرض تمرينًا من اختبارات المشروع وسجلًا تجريبيًا. لا تتضمن الحزمة كتبًا أو أغنيات.
+تعرض الصور مقتطفًا من مقدمة «ليلة خميس» لمحمد عبده. التقطناها في ملف تجريبي معزول، وسجل التدريب الظاهر فيها خاص بالتجربة. لا تتضمن حزمة التثبيت كتبًا أو أغنيات.
 
 **تجربة تعليمية تفاعلية بعيدًا عن الأساليب التقليدية والجامدة في تعلّم العود.**
 
@@ -111,7 +111,7 @@
 
 <p align="center"><a href="https://github.com/hisham-saud/OUD-HACK/releases/download/v0.1.0/OUD-HACK-0.1.0-Windows-x64-Setup.zip">Download Windows x64 setup</a> &nbsp; · &nbsp; <a href="https://github.com/hisham-saud/OUD-HACK/releases/tag/v0.1.0">Release notes</a> &nbsp; · &nbsp; <a href="docs/setup.md">Installation guide</a></p>
 
-<a href="docs/screenshots/dark.png"><img src="docs/screenshots/dark.png" alt="OUD-HACK in dark mode with charcoal paper, a live playhead and a downstroke in Play & Sing" width="100%"></a>
+<a href="docs/screenshots/dark.png"><img src="docs/screenshots/dark.png" alt="The opening of Laylat Khamis (ليلة خميس) in OUD-HACK’s dark mode, with the playhead on the first staff and the Play & Sing panel at 84 BPM" width="100%"></a>
 
 ### Installation
 
@@ -149,8 +149,8 @@ The library starts empty. **Library → Add or relink PDF** opens a score for re
 <th width="33%" align="center">Play &amp; Sing</th>
 </tr>
 <tr>
-<td align="center" valign="top"><a href="docs/screenshots/read.png"><img src="docs/screenshots/read.png" alt="Read at 64 BPM with a downstroke on the G string" width="100%"></a></td>
-<td align="center" valign="top"><a href="docs/screenshots/play.png"><img src="docs/screenshots/play.png" alt="Bars 1–2 on a loop with the click and rhythm" width="100%"></a></td>
+<td align="center" valign="top"><a href="docs/screenshots/read.png"><img src="docs/screenshots/read.png" alt="Read at 64 BPM with a downstroke on the D string" width="100%"></a></td>
+<td align="center" valign="top"><a href="docs/screenshots/play.png"><img src="docs/screenshots/play.png" alt="Bars 2–3 on a loop with the click and rhythm" width="100%"></a></td>
 <td align="center" valign="top"><a href="docs/screenshots/play-sing.png"><img src="docs/screenshots/play-sing.png" alt="An upstroke at 84 BPM with finger and string cues" width="100%"></a></td>
 </tr>
 </table>
@@ -207,7 +207,7 @@ The library starts empty. **Library → Add or relink PDF** opens a score for re
 
 </details>
 
-The screenshots show the running app in an isolated demonstration profile with project test material and time recorded during testing. The setup package includes no books or songs.
+The screenshots show the opening of “Laylat Khamis” (ليلة خميس) by Mohammed Abdu. The practice history comes from an isolated demo profile. The setup package includes no books or songs.
 
 ### For coding assistants and contributors
 
